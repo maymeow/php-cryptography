@@ -9,6 +9,7 @@ class ECParameters
     private string $privateKey;
     private string $publicKey;
 
+    /** @var array<string, mixed> */
     protected array $config = [
         'private_key_type' => OPENSSL_KEYTYPE_EC,
         'ec' => [
@@ -24,7 +25,7 @@ class ECParameters
      * Generate EC keypair and passphrase to decrypt private key
      *
      * @param string $passphrase
-     * @param array|null $configArgs
+     * @param array<string, mixed>|null $configArgs
      * @param string $salt
      * @return $this
      */

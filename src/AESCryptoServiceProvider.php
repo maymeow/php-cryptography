@@ -3,6 +3,7 @@
 namespace MayMeow\Cryptography;
 
 use MayMeow\Cryptography\Exceptions\DecryptException;
+use MayMeow\Cryptography\Exceptions\EncryptException;
 use MayMeow\Cryptography\Exceptions\IvGenerateException;
 
 class AESCryptoServiceProvider
@@ -110,14 +111,21 @@ class AESCryptoServiceProvider
      */
     public function encrypt(string $plainText, bool $legacy = false): string
     {
+        $tag = null;
         $encryptedBytes = openssl_encrypt(
             $plainText,
             $this->cipher,
             $this->key,
             OPENSSL_RAW_DATA,
             $this->iv,
-            $this->tag
+            $tag
         );
+
+        if ($encryptedBytes === false || $tag === null) {
+            throw new EncryptException();
+        }
+
+        $this->tag = $tag;
 
         return base64_encode($this->buildPayload(
             iv: $this->iv,
@@ -196,12 +204,12 @@ class AESCryptoServiceProvider
      * @param bool $legacy
      * If true, expects IV-TAG-EncryptedData format
      * If false, expects IV-EncryptedData-TAG format
-     * @return array That contains IV, EncryptedData and TAG in that order
+     * @return array{string, string, string} That contains IV, EncryptedData and TAG in that order
      */
     protected function parsePayload(string $cipherText, int $ivLength, bool $legacy = false): array
     {
         $iv = substr($cipherText, 0, $ivLength);
-        $tagLength = static::DEFAULT_GCM_TAG_LENGTH;
+        $tagLength = (int) static::DEFAULT_GCM_TAG_LENGTH;
 
         return $legacy
             ? [$iv, substr($cipherText, $ivLength + $tagLength), substr($cipherText, $ivLength, $tagLength)]
@@ -217,7 +225,7 @@ class AESCryptoServiceProvider
      * @param string $plain_text
      * @param RSAParameters $rSAParameters
      * @param bool $humanReadableData whether to return base64 encoded data
-     * @return array Sealed data
+     * @return array{string, string} Sealed data
      */
     public function seal(
         string $plain_text,
