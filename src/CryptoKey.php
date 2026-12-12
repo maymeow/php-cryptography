@@ -16,8 +16,8 @@ class CryptoKey
      *
      * @param string $password
      * @param string $salt
-     * @param int $iterations
-     * @param int $length
+     * @param int<1, max> $iterations
+     * @param int<0, max> $length
      * @return string
      */
     public function getCryptographicKey(

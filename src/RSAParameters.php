@@ -9,6 +9,7 @@ class RSAParameters
     private string $privateKey;
     private string $publicKey;
 
+    /** @var array<string, mixed> */
     protected array $config = [
         'private_key_type' => OPENSSL_KEYTYPE_EC,
         'ec' => [
@@ -24,8 +25,8 @@ class RSAParameters
     /**
      * Generate keypair and passphrase to decrypt private key
      *
-     * @param string|null $passphrase
-     * @param array|null $configArgs
+     * @param string $passphrase
+     * @param array<string, mixed>|null $configArgs
      * @return $this
      */
     public function generateKeys(string $passphrase, ?array $configArgs = null, string $salt = 'salt'): RSAParameters
@@ -94,10 +95,9 @@ class RSAParameters
     }
 
     /**
-     * Set private key from string representation and its passphrase
+     * Set private key from string representation
      *
      * @param string $privateKey
-     * @param string $passphrase
      */
     public function setPrivateKey(string $privateKey): void
     {
@@ -125,7 +125,7 @@ class RSAParameters
     }
 
     /**
-     * @return array
+     * @return array<string, mixed>
      */
     public function getConfig(): array
     {
@@ -133,7 +133,7 @@ class RSAParameters
     }
 
     /**
-     * @param array $config
+     * @param array<string, mixed> $config
      */
     public function setConfig(array $config): void
     {
@@ -148,8 +148,8 @@ class RSAParameters
      */
     public function getFingerprint(bool $md5 = false): string
     {
-        $derData = preg_replace('/-----.*?-----/', '', base64_decode($this->publicKey));
-        $derData = preg_replace('/\s+/', '', $derData);
+        $derData = preg_replace('/-----.*?-----/', '', base64_decode($this->publicKey)) ?? '';
+        $derData = preg_replace('/\s+/', '', $derData) ?? '';
         $derData = base64_decode($derData);
 
         if ($md5) {

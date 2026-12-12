@@ -11,7 +11,7 @@ class FileReadException extends \Exception
      * @param int $code
      * @param Throwable|null $previous
      */
-    public function __construct(string $message = "Cannot read file", int $code = 10, Throwable $previous = null)
+    public function __construct(string $message = "Cannot read file", int $code = 10, ?Throwable $previous = null)
     {
         parent::__construct($message, $code, $previous);
     }

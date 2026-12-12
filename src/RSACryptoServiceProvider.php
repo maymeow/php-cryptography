@@ -163,18 +163,4 @@ class RSACryptoServiceProvider
 
         return join(':', str_split(md5(base64_decode($publicKey)), 2));
     }
-
-    /**
-     * Returns private key
-     *
-     * @return \OpenSSLAsymmetricKey|string
-     * @throws Exceptions\DecryptPrivateKeyException
-     *
-     * @deprecated Passphrase can be set with setting private key instead
-     * @see RsaParameters::setPrivateKey()
-     */
-    private function getPrivateKey(): \OpenSSLAsymmetricKey|string
-    {
-        return $this->parameters->getPrivateKey();
-    }
 }
