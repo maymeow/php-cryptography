@@ -41,7 +41,7 @@ class RsaParametersReader implements RsaParametersReaderInterface
         }
 
         $rsaParameters->setPublicKey($publicKey);
-        $rsaParameters->setPrivateKey($privKey, $passphrase);
+        $rsaParameters->setPrivateKey($privKey);
 
         return $rsaParameters;
     }

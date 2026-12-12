@@ -125,7 +125,7 @@ class ECParameters
     }
 
     /**
-     * @return array
+     * @return array<string, mixed>
      */
     public function getConfig(): array
     {
@@ -133,7 +133,7 @@ class ECParameters
     }
 
     /**
-     * @param array $config
+     * @param array<string, mixed> $config
      */
     public function setConfig(array $config): void
     {
@@ -148,8 +148,8 @@ class ECParameters
      */
     public function getFingerprint(bool $md5 = false): string
     {
-        $derData = preg_replace('/-----.*?-----/', '', base64_decode($this->publicKey));
-        $derData = preg_replace('/\s+/', '', $derData);
+        $derData = preg_replace('/-----.*?-----/', '', base64_decode($this->publicKey)) ?? '';
+        $derData = preg_replace('/\s+/', '', $derData) ?? '';
         $derData = base64_decode($derData);
 
         if ($md5) {
