@@ -6,7 +6,7 @@
 **License:** MIT
 **Target:** any platform with PHP and ext-openssl
 **Status:** Current (describes the code as built)
-**Document version:** 1.0
+**Document version:** 1.1
 **Reference date:** 2026-12-13
 
 ## 1. Project overview
@@ -54,8 +54,23 @@ PBKDF2 with SHA-256.
 Read and write key parameters at locations given by a locator.
 
 ## 6. Planned
-Version 2.0 raises the minimum PHP version to 8.4 (announced in README.md, see
-docs/BACKLOG.txt B-1).
+
+### 6.1 Release rule
+Nothing from main is released as 1.x: main is not compatible with 1.0.0, so its
+next release is 2.0.0. Fixes for 1.0.x are made on the branch 1.0.2 was
+released from (agent/sec-2-release-1.0.2), which is kept.
+
+### 6.2 Phases, in order
+
+| Phase | Contents | Done when |
+|---|---|---|
+| 0 Releases | warning on the 1.0.1 release notes; 1.0.1 and 1.0.2 in CHANGELOG.md; delete merged branches (B-13) | releases and changelog agree |
+| 1 Correctness | loaded RSA keys (B-11), silent encryption failure and unchecked openssl results (B-12), empty string and "0" (B-4), var_dump and false returns (#16), README examples (B-6), test bootstrap (B-7) | each has a test that failed before the fix |
+| 2 Base for 2.0 | PHP 8.4 (B-1), shared key parameters class (B-3, #18, #35) | no identical RSA and EC functions remain |
+| 3 Release 2.0.0 | reading data written by 1.0.x (B-5), migration guide | data from 1.0.0 and 1.0.1 decrypts in a test |
+| Ongoing | lint baseline (B-2), release procedure (B-10), private reporting in SECURITY.md, unused dependency (B-8) | |
+
+The provider interface (#17) and RSA seal and open (#7) come after 2.0.0.
 
 ## 7. Definition of done
 See "Finishing a task" in AGENTS.md.

@@ -7,11 +7,23 @@ and open decisions go to docs/BACKLOG.txt.
 
 ## Current status
 
-- Phase:            after 1.0.0, unreleased changes on main
-- Next target:      2.0 (see B-1)
+- Phase:            1.0.1 and 1.0.2 released
+- Next target:      2.0.0 (IMPLEMENTATION.txt §6)
 - Last updated:     2026-12-13
 - Repo:             https://github.com/maymeow/php-cryptography
 - Blockers:         none
+
+---
+
+## 2026-12-13 — Improvement plan
+Phase: toward 2.0.0
+Spec:  §6
+
+Added:
+- phases and release rule in IMPLEMENTATION.txt §6
+- backlog items B-11 to B-13
+Decisions:
+- the next release from main is 2.0.0; 1.0.x is maintained on its own branch
 
 ---
 
