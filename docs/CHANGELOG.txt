@@ -36,6 +36,32 @@ Decisions:
 
 ---
 
+## 2026-12-13 — B-11: key type is taken from the key, not the config
+Phase: after 1.0.0
+Spec:  §6.2 (docs/IMPLEMENTATION.txt)
+
+Fixed:
+- `RSACryptoServiceProvider` decided the key type from the `RSAParameters`
+  configuration (default EC), so loaded RSA keys were treated as EC:
+  `encrypt()`/`decrypt()`/`privateEncrypt()`/`publicDecrypt()` threw
+  `NotImplementedException` and `sign()`/`verify()` used SHA-256 instead of
+  SHA-512. `isECKey()` now inspects the key that an operation uses; `verify()`
+  also returns `false` for an unreadable public key
+Changed:
+- RSA signatures use SHA-512 and EC signatures SHA-256, also for loaded keys;
+  signatures made with a loaded RSA key by 1.0.1 (SHA-256) no longer verify
+Added:
+- tests: writer/reader round-trips without `setConfig()`, public-key-only and
+  private-key-only parameters, config contradicting the key, loaded EC keys
+  (sign/verify work, encryption throws), algorithm check, unreadable public key
+Decisions:
+- no SHA-256 fallback for RSA signatures (decision in the task); public method
+  signatures unchanged
+- B-11 is not in docs/BACKLOG.txt on this branch yet (arrives with PR #39), so
+  nothing was marked done there
+
+---
+
 ## 2026-12-13 — SEC-1: strict signature verification
 Phase: after 1.0.0
 Spec:  sign/verify (docs/IMPLEMENTATION.txt)
