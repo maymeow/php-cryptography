@@ -1,0 +1,34 @@
+# maymeow/cryptography — Development Changelog
+
+Internal development log. The user-facing changelog is CHANGELOG.md. New ideas
+and open decisions go to docs/BACKLOG.txt.
+
+---
+
+## Current status
+
+- Phase:            after 1.0.0, unreleased changes on main
+- Next target:      2.0 (see B-1)
+- Last updated:     2026-12-13
+- Repo:             https://github.com/maymeow/php-cryptography
+- Blockers:         CI workflow update has to be pushed by the maintainer
+
+---
+
+## 2026-12-13 — Project bootstrap
+Phase: after 1.0.0
+Spec:  all (first version)
+
+Added:
+- AGENTS.md, CLAUDE.md, docs/, CONTRIBUTING.md, SECURITY.md
+- composer tasks: build, test, fmt, fmt-check, lint, vuln, check
+- PHPCS rules with Slevomat, PHPStan strict and disallowed-call rules
+- repository policy checks in tools/quality with tests
+Changed:
+- PHPStan 2.1.17 -> 2.4.0, level 8 -> max; PHP_CodeSniffer 3.13.0 -> 3.13.6
+  (CVE-2026-67434)
+- tests and examples reformatted to PSR-12
+- CHANGELOG.md is written by hand; generate-changelog.sh removed
+Decisions:
+- PHP stays ~8.0; dev dependencies resolve for 8.0 (config.platform.php)
+- existing findings are baselined, library source is unchanged

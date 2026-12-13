@@ -11,13 +11,13 @@ class RSACryptoServiceProviderTest extends TestCase
 {
     protected string $salt = 'salt';
     protected string $passphrase = 'passphrase';
-    
+
     /** @test */
     public function canEncryptAndDecryptText()
     {
         $plainText = "This is going to be encrypted!";
         $parameters = new RSAParameters();
-        
+
         // Explicitly use RSA for encryption test
         $rsaConfig = [
             'private_key_type' => OPENSSL_KEYTYPE_RSA,

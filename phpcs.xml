@@ -1,0 +1,111 @@
+<?xml version="1.0"?>
+<ruleset name="maymeow-cryptography-lint">
+    <description>Lint rules. Formatting lives in phpcs.format.xml.</description>
+
+    <file>src</file>
+    <file>tests</file>
+    <file>tools</file>
+    <file>examples</file>
+    <arg name="extensions" value="php"/>
+    <arg value="sp"/>
+
+    <rule ref="Generic.Commenting.Todo">
+        <!-- Predates the bootstrap, see docs/BACKLOG.txt B-2. -->
+        <exclude-pattern>*/src/AESCryptoServiceProvider.php</exclude-pattern>
+    </rule>
+    <rule ref="Generic.Commenting.Fixme"/>
+    <rule ref="Squiz.PHP.CommentedOutCode">
+        <properties>
+            <property name="maxPercentage" value="30"/>
+        </properties>
+    </rule>
+
+    <rule ref="Generic.PHP.NoSilencedErrors">
+        <properties>
+            <property name="error" value="true"/>
+        </properties>
+    </rule>
+    <rule ref="Generic.CodeAnalysis.EmptyStatement"/>
+    <rule ref="Generic.CodeAnalysis.AssignmentInCondition">
+        <!-- Predates the bootstrap, see docs/BACKLOG.txt B-2. -->
+        <exclude-pattern>*/src/AESCryptoServiceProvider.php</exclude-pattern>
+    </rule>
+
+    <rule ref="SlevomatCodingStandard.Complexity.Cognitive">
+        <properties>
+            <property name="warningThreshold" value="16"/>
+            <property name="errorThreshold" value="16"/>
+        </properties>
+    </rule>
+    <rule ref="Generic.Metrics.CyclomaticComplexity">
+        <properties>
+            <property name="complexity" value="10"/>
+            <property name="absoluteComplexity" value="10"/>
+        </properties>
+    </rule>
+    <rule ref="SlevomatCodingStandard.Functions.FunctionLength">
+        <properties>
+            <property name="maxLinesLength" value="50"/>
+        </properties>
+    </rule>
+
+    <rule ref="Squiz.PHP.Eval"/>
+    <rule ref="Squiz.PHP.GlobalKeyword"/>
+    <rule ref="Generic.PHP.DiscourageGoto"/>
+    <rule ref="SlevomatCodingStandard.Variables.DisallowVariableVariable"/>
+    <rule ref="SlevomatCodingStandard.Operators.DisallowEqualOperators">
+        <!-- Predates the bootstrap, see docs/BACKLOG.txt B-2. -->
+        <exclude-pattern>*/src/AESCryptoServiceProvider.php</exclude-pattern>
+        <exclude-pattern>*/src/ECCryptoServiceProvider.php</exclude-pattern>
+        <exclude-pattern>*/src/RSACryptoServiceProvider.php</exclude-pattern>
+        <exclude-pattern>*/src/Tools/RsaParametersReader.php</exclude-pattern>
+    </rule>
+    <rule ref="SlevomatCodingStandard.TypeHints.DeclareStrictTypes">
+        <properties>
+            <property name="spacesCountAroundEqualsSign" value="0"/>
+        </properties>
+        <!-- Predates the bootstrap, see docs/BACKLOG.txt B-2. -->
+        <exclude-pattern>*/examples/ec_migration_examples.php</exclude-pattern>
+        <exclude-pattern>*/src/AESCryptoServiceProvider.php</exclude-pattern>
+        <exclude-pattern>*/src/ECCryptoServiceProvider.php</exclude-pattern>
+        <exclude-pattern>*/src/ECParameters.php</exclude-pattern>
+        <exclude-pattern>*/src/Exceptions/DecryptException.php</exclude-pattern>
+        <exclude-pattern>*/src/Exceptions/DecryptPrivateKeyException.php</exclude-pattern>
+        <exclude-pattern>*/src/Exceptions/EncryptException.php</exclude-pattern>
+        <exclude-pattern>*/src/Exceptions/FileReadException.php</exclude-pattern>
+        <exclude-pattern>*/src/Exceptions/IvGenerateException.php</exclude-pattern>
+        <exclude-pattern>*/src/Exceptions/NotImplementedException.php</exclude-pattern>
+        <exclude-pattern>*/src/RSACryptoServiceProvider.php</exclude-pattern>
+        <exclude-pattern>*/src/RSAParameters.php</exclude-pattern>
+        <exclude-pattern>*/src/Tools/RSAParametersLocatorInterface.php</exclude-pattern>
+        <exclude-pattern>*/src/Tools/RsaParametersReader.php</exclude-pattern>
+        <exclude-pattern>*/src/Tools/RsaParametersReaderInterface.php</exclude-pattern>
+        <exclude-pattern>*/src/Tools/RsaParametersWriter.php</exclude-pattern>
+        <exclude-pattern>*/src/Tools/RsaParametersWriterInterface.php</exclude-pattern>
+        <exclude-pattern>*/tests/AESCryptoServiceProviderTest.php</exclude-pattern>
+        <exclude-pattern>*/tests/ECCryptoServiceProviderTest.php</exclude-pattern>
+        <exclude-pattern>*/tests/ECMigrationTest.php</exclude-pattern>
+        <exclude-pattern>*/tests/ECParametersTest.php</exclude-pattern>
+        <exclude-pattern>*/tests/RSACryptoServiceProviderTest.php</exclude-pattern>
+        <exclude-pattern>*/tests/RSAParametersTest.php</exclude-pattern>
+        <exclude-pattern>*/tests/Tools/TestingParametersLocator.php</exclude-pattern>
+        <exclude-pattern>*/tests/bootstrap.php</exclude-pattern>
+    </rule>
+
+    <rule ref="SlevomatCodingStandard.Namespaces.UnusedUses">
+        <properties>
+            <property name="searchAnnotations" value="true"/>
+        </properties>
+        <!-- Predates the bootstrap, see docs/BACKLOG.txt B-2. -->
+        <exclude-pattern>*/src/RSACryptoServiceProvider.php</exclude-pattern>
+    </rule>
+    <rule ref="SlevomatCodingStandard.Variables.UnusedVariable">
+        <!-- Predates the bootstrap, see docs/BACKLOG.txt B-2. -->
+        <exclude-pattern>*/src/ECCryptoServiceProvider.php</exclude-pattern>
+        <exclude-pattern>*/src/RSACryptoServiceProvider.php</exclude-pattern>
+    </rule>
+    <rule ref="SlevomatCodingStandard.Functions.UnusedParameter">
+        <!-- Predates the bootstrap, see docs/BACKLOG.txt B-2. -->
+        <exclude-pattern>*/src/ECCryptoServiceProvider.php</exclude-pattern>
+    </rule>
+</ruleset>

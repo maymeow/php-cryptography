@@ -1,0 +1,61 @@
+# maymeow/cryptography — symmetric and asymmetric cryptography for PHP
+
+**Document:** Technical Specification & Implementation Plan
+**Language:** PHP ~8.0
+**Architecture:** library of service providers and key parameter objects
+**License:** MIT
+**Target:** any platform with PHP and ext-openssl
+**Status:** Current (describes the code as built)
+**Document version:** 1.0
+**Reference date:** 2026-12-13
+
+## 1. Project overview
+
+### 1.1 Objective
+Encrypt, decrypt, sign and verify data, and derive keys, through a small PHP API
+on top of the openssl extension. Replaces MayMeow/php-encrypt.
+
+### 1.2 Non-goals
+No command line tool, no key storage service.
+
+## 2. Users and use cases
+PHP applications that need to encrypt strings, sign and verify data, or export
+and import key pairs.
+
+## 3. Architecture
+See docs/architecture.md.
+
+## 4. Quality requirements
+`composer check` passes: package validation, formatting, lint, tests and
+dependency audit. Rules are in AGENTS.md.
+
+## 5. Functional areas
+
+### 5.1 AES (AESCryptoServiceProvider)
+AES-256-GCM by default. Output is base64 of IV, ciphertext and tag; `legacy`
+selects IV, tag, ciphertext. `seal` and `open` encrypt for an RSA public key.
+
+### 5.2 RSA provider (RSACryptoServiceProvider)
+Encrypt and decrypt with RSA keys. Sign, verify and fingerprint with RSA or EC
+keys. Encryption with EC keys throws NotImplementedException.
+
+### 5.3 EC provider (ECCryptoServiceProvider)
+Sign, verify and fingerprint with EC keys. Encryption operations throw
+NotImplementedException.
+
+### 5.4 Key parameters (RSAParameters, ECParameters)
+Generate key pairs, EC prime256v1 by default. The private key is held encrypted
+with a key derived from a passphrase and salt.
+
+### 5.5 Key derivation (CryptoKey)
+PBKDF2 with SHA-256.
+
+### 5.6 Readers and writers (Tools)
+Read and write key parameters at locations given by a locator.
+
+## 6. Planned
+Version 2.0 raises the minimum PHP version to 8.4 (announced in README.md, see
+docs/BACKLOG.txt B-1).
+
+## 7. Definition of done
+See "Finishing a task" in AGENTS.md.

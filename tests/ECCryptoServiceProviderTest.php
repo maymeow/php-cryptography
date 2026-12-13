@@ -11,7 +11,7 @@ class ECCryptoServiceProviderTest extends TestCase
 {
     protected string $salt = 'salt';
     protected string $passphrase = 'passphrase';
-    
+
     /** @test */
     public function canSignAndVerifyData(): void
     {
@@ -21,16 +21,16 @@ class ECCryptoServiceProviderTest extends TestCase
 
         $ec = new ECCryptoServiceProvider();
         $ec->setParameters($parameters);
-        
+
         // Sign the data
         $signature = $ec->sign($plainText, privateKeyPass: $this->passphrase, salt: $this->salt);
         $this->assertIsString($signature);
         $this->assertNotEmpty($signature);
-        
+
         // Verify the signature
         $isValid = $ec->verify($plainText, $signature);
         $this->assertTrue($isValid);
-        
+
         // Verify with wrong data should fail
         $isValidWrong = $ec->verify($plainText . "tampered", $signature);
         $this->assertFalse($isValidWrong);
@@ -44,7 +44,7 @@ class ECCryptoServiceProviderTest extends TestCase
 
         $ec = new ECCryptoServiceProvider();
         $ec->setParameters($parameters);
-        
+
         $fingerprint = $ec->getFingerPrint();
         $this->assertIsString($fingerprint);
         $this->assertMatchesRegularExpression('/^[a-f0-9:]+$/', $fingerprint);
@@ -58,10 +58,10 @@ class ECCryptoServiceProviderTest extends TestCase
 
         $ec = new ECCryptoServiceProvider();
         $ec->setParameters($parameters);
-        
+
         $this->expectException(NotImplementedException::class);
         $this->expectExceptionMessage('Direct encryption is not supported with EC keys');
-        
+
         $ec->encrypt("test data");
     }
 
@@ -73,10 +73,10 @@ class ECCryptoServiceProviderTest extends TestCase
 
         $ec = new ECCryptoServiceProvider();
         $ec->setParameters($parameters);
-        
+
         $this->expectException(NotImplementedException::class);
         $this->expectExceptionMessage('Direct decryption is not supported with EC keys');
-        
+
         $ec->decrypt("test data", $this->passphrase, $this->salt);
     }
 
@@ -88,10 +88,10 @@ class ECCryptoServiceProviderTest extends TestCase
 
         $ec = new ECCryptoServiceProvider();
         $ec->setParameters($parameters);
-        
+
         $this->expectException(NotImplementedException::class);
         $this->expectExceptionMessage('Private encryption is not supported with EC keys');
-        
+
         $ec->privateEncrypt("test data", $this->passphrase, $this->salt);
     }
 
@@ -103,10 +103,10 @@ class ECCryptoServiceProviderTest extends TestCase
 
         $ec = new ECCryptoServiceProvider();
         $ec->setParameters($parameters);
-        
+
         $this->expectException(NotImplementedException::class);
         $this->expectExceptionMessage('Public decryption is not supported with EC keys');
-        
+
         $ec->publicDecrypt("test data");
     }
 
@@ -117,18 +117,18 @@ class ECCryptoServiceProviderTest extends TestCase
         $parameters = new ECParameters();
         $customConfig = ['curve_name' => 'secp384r1'];
         $parameters->generateKeys(
-            passphrase: $this->passphrase, 
-            configArgs: $customConfig, 
+            passphrase: $this->passphrase,
+            configArgs: $customConfig,
             salt: $this->salt
         );
 
         $ec = new ECCryptoServiceProvider();
         $ec->setParameters($parameters);
-        
+
         $data = "Test data for secp384r1";
         $signature = $ec->sign($data, privateKeyPass: $this->passphrase, salt: $this->salt);
         $isValid = $ec->verify($data, $signature);
-        
+
         $this->assertTrue($isValid);
     }
 }

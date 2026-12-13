@@ -1,0 +1,121 @@
+# maymeow/cryptography — Backlog, Ideas & Open Decisions
+
+Everything that is NOT (yet) part of docs/IMPLEMENTATION.txt.
+
+- Work actually done      -> docs/CHANGELOG.txt
+- Agreed plan / contract  -> docs/IMPLEMENTATION.txt
+- Everything else         -> here
+
+When an item is accepted into the plan, update IMPLEMENTATION.txt, mark the item
+here as "Accepted -> §X" and log the change in CHANGELOG.txt.
+
+Security vulnerabilities do not belong here: the repository is public. See
+SECURITY.md.
+
+No part of a currently assigned task belongs here.
+
+---
+
+## Item format
+
+    ### B-<number> — <short title>
+    Type:     idea | decision | question | bug | finding | tech-debt | deferred
+    Status:   open | accepted -> §X | rejected | done
+    Added:    YYYY-MM-DD
+
+Numbers are never reused.
+
+---
+
+## Items
+
+### B-1 — Raise the minimum PHP version to 8.4 for 2.0
+Type:     decision
+Status:   open
+Added:    2026-12-13
+
+README.md announces it; composer.json still says ~8.0. The bootstrap kept ~8.0.
+When it changes, update `config.platform.php` and `phpVersion` in phpstan.neon.
+
+### B-2 — Pay down the lint baseline
+Type:     tech-debt
+Status:   open
+Added:    2026-12-13
+
+PHPStan (phpstan-baseline.neon), 73 findings:
+function.strict 15, if.condNotBoolean 9, method.alreadyNarrowedType 8,
+argument.type 8, equal.notAllowed 7, disallowed.function 7,
+offsetAccess.nonOffsetAccessible 6, return.type 4, assign.propertyType 4,
+missingType.return 2, others 3.
+
+PHPCS (exclude-pattern entries in phpcs.xml): missing strict_types, unused
+parameters, loose comparison, assignment in condition, unused variables, unused
+imports, TODO comments.
+
+Formatting (phpcs.format.xml): one test method name, three long lines.
+
+Repository policy (BASELINE_COUNTS): 2 markers, 1 undocumented public method,
+1 boundary violation.
+
+### B-3 — RSA and EC classes duplicate each other
+Type:     tech-debt
+Status:   open
+Added:    2026-12-13
+
+Five identical functions across RSAParameters/ECParameters and the two
+providers, listed in BASELINE_DUPLICATES in tests/Quality/SourcePolicyTest.php.
+
+### B-4 — AES cannot decrypt an empty string or "0"
+Type:     bug
+Status:   open
+Added:    2026-12-13
+
+AESCryptoServiceProvider::decrypt() tests the result with `== false`.
+Reproduce: encrypt "" or "0", decrypt it; DecryptException is thrown.
+
+### B-5 — Data encrypted with 1.0.0 cannot be decrypted
+Type:     bug
+Status:   open
+Added:    2026-12-13
+
+1.0.0 passed additional authenticated data to AES-GCM; the current code does
+not, so decrypt() fails with and without `legacy: true`. Stored private keys
+exported by 1.0.0 are AES encrypted too. Reproduce: encrypt with the v1.0.0
+class, decrypt with the current one.
+
+### B-6 — README key derivation example does not match the class
+Type:     bug
+Status:   open
+Added:    2026-12-13
+
+README.md calls getCryptograhicKey(); the method is getCryptographicKey().
+
+### B-7 — Test bootstrap warns when the keystore exists
+Type:     bug
+Status:   open
+Added:    2026-12-13
+
+tests/bootstrap.php checks file_exists('') and so always calls mkdir().
+
+### B-8 — Unused development dependency
+Type:     finding
+Status:   open
+Added:    2026-12-13
+
+pheromone/phpcs-security-audit is installed but no ruleset uses it.
+
+### B-9 — CI does not run on PHP 8.0
+Type:     finding
+Status:   open
+Added:    2026-12-13
+
+The CI action runs PHP 8.4 only. PHPStan checks the 8.0 to 8.5 range, but no
+test run proves PHP 8.0.
+
+### B-10 — Release procedure and version numbers
+Type:     question
+Status:   open
+Added:    2026-12-13
+
+The only tag and VERSION say 1.0.0, README speaks of 1.x changes and an
+upcoming 2.0. How and when are releases cut?

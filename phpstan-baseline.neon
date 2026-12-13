@@ -1,0 +1,290 @@
+# Findings that predate the bootstrap (docs/BACKLOG.txt B-2). Never add entries; remove them as you fix code.
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Binary operation "\." between string and mixed results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: src/AESCryptoServiceProvider.php
+
+		-
+			message: '#^Call to function base64_decode\(\) requires parameter \#2 to be set\.$#'
+			identifier: function.strict
+			count: 3
+			path: src/AESCryptoServiceProvider.php
+
+		-
+			message: '#^Call to function in_array\(\) requires parameter \#3 to be set\.$#'
+			identifier: function.strict
+			count: 2
+			path: src/AESCryptoServiceProvider.php
+
+		-
+			message: '#^Calling in_array\(\) is forbidden, set the third parameter \$strict to `true` to also check the types to prevent type juggling bugs\.$#'
+			identifier: disallowed.function
+			count: 2
+			path: src/AESCryptoServiceProvider.php
+
+		-
+			message: '#^Calling var_dump\(\) is forbidden, use some logger instead\.$#'
+			identifier: disallowed.function
+			count: 1
+			path: src/AESCryptoServiceProvider.php
+
+		-
+			message: '#^Cannot access offset 0 on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: src/AESCryptoServiceProvider.php
+
+		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: src/AESCryptoServiceProvider.php
+
+		-
+			message: '#^Loose comparison via "\!\=" is not allowed\.$#'
+			identifier: notEqual.notAllowed
+			count: 1
+			path: src/AESCryptoServiceProvider.php
+
+		-
+			message: '#^Loose comparison via "\=\=" is not allowed\.$#'
+			identifier: equal.notAllowed
+			count: 2
+			path: src/AESCryptoServiceProvider.php
+
+		-
+			message: '#^Method MayMeow\\Cryptography\\AESCryptoServiceProvider\:\:open\(\) should return string but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: src/AESCryptoServiceProvider.php
+
+		-
+			message: '#^Method MayMeow\\Cryptography\\AESCryptoServiceProvider\:\:seal\(\) should return array\{string, string\} but returns array\{mixed, string\}\.$#'
+			identifier: return.type
+			count: 1
+			path: src/AESCryptoServiceProvider.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, int given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: src/AESCryptoServiceProvider.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, int\|false given\.$#'
+			identifier: if.condNotBoolean
+			count: 4
+			path: src/AESCryptoServiceProvider.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, string given\.$#'
+			identifier: if.condNotBoolean
+			count: 2
+			path: src/AESCryptoServiceProvider.php
+
+		-
+			message: '#^Parameter \#1 \$string of function base64_encode expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/AESCryptoServiceProvider.php
+
+		-
+			message: '#^Property MayMeow\\Cryptography\\AESCryptoServiceProvider\:\:\$cipher \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/AESCryptoServiceProvider.php
+
+		-
+			message: '#^Property MayMeow\\Cryptography\\AESCryptoServiceProvider\:\:\$iv \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/AESCryptoServiceProvider.php
+
+		-
+			message: '#^Call to function base64_decode\(\) requires parameter \#2 to be set\.$#'
+			identifier: function.strict
+			count: 2
+			path: src/ECCryptoServiceProvider.php
+
+		-
+			message: '#^Calling md5\(\) is forbidden, use hash\(\) with at least SHA\-256 for secure hash, or password_hash\(\) for passwords\.$#'
+			identifier: disallowed.function
+			count: 1
+			path: src/ECCryptoServiceProvider.php
+
+		-
+			message: '#^Loose comparison via "\=\=" is not allowed\.$#'
+			identifier: equal.notAllowed
+			count: 1
+			path: src/ECCryptoServiceProvider.php
+
+		-
+			message: '#^Parameter \#1 \$string of function base64_encode expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/ECCryptoServiceProvider.php
+
+		-
+			message: '#^Call to function base64_decode\(\) requires parameter \#2 to be set\.$#'
+			identifier: function.strict
+			count: 2
+			path: src/ECParameters.php
+
+		-
+			message: '#^Calling hash\(\) is forbidden, use hash\(\) with at least SHA\-256 for secure hash, or password_hash\(\) for passwords\.$#'
+			identifier: disallowed.function
+			count: 1
+			path: src/ECParameters.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, OpenSSLAsymmetricKey\|false given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: src/ECParameters.php
+
+		-
+			message: '#^Parameter \$privateKey of method MayMeow\\Cryptography\\ECParameters\:\:encryptPrivateKey\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/ECParameters.php
+
+		-
+			message: '#^Property MayMeow\\Cryptography\\ECParameters\:\:\$publicKey \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/ECParameters.php
+
+		-
+			message: '#^Call to function base64_decode\(\) requires parameter \#2 to be set\.$#'
+			identifier: function.strict
+			count: 4
+			path: src/RSACryptoServiceProvider.php
+
+		-
+			message: '#^Calling md5\(\) is forbidden, use hash\(\) with at least SHA\-256 for secure hash, or password_hash\(\) for passwords\.$#'
+			identifier: disallowed.function
+			count: 1
+			path: src/RSACryptoServiceProvider.php
+
+		-
+			message: '#^Loose comparison via "\=\=" is not allowed\.$#'
+			identifier: equal.notAllowed
+			count: 1
+			path: src/RSACryptoServiceProvider.php
+
+		-
+			message: '#^Method MayMeow\\Cryptography\\RSACryptoServiceProvider\:\:decrypt\(\) should return string but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: src/RSACryptoServiceProvider.php
+
+		-
+			message: '#^Method MayMeow\\Cryptography\\RSACryptoServiceProvider\:\:publicDecrypt\(\) should return string but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: src/RSACryptoServiceProvider.php
+
+		-
+			message: '#^Parameter \#1 \$string of function base64_encode expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 3
+			path: src/RSACryptoServiceProvider.php
+
+		-
+			message: '#^Call to function base64_decode\(\) requires parameter \#2 to be set\.$#'
+			identifier: function.strict
+			count: 2
+			path: src/RSAParameters.php
+
+		-
+			message: '#^Calling hash\(\) is forbidden, use hash\(\) with at least SHA\-256 for secure hash, or password_hash\(\) for passwords\.$#'
+			identifier: disallowed.function
+			count: 1
+			path: src/RSAParameters.php
+
+		-
+			message: '#^Only booleans are allowed in an if condition, OpenSSLAsymmetricKey\|false given\.$#'
+			identifier: if.condNotBoolean
+			count: 1
+			path: src/RSAParameters.php
+
+		-
+			message: '#^Parameter \$privateKey of method MayMeow\\Cryptography\\RSAParameters\:\:encryptPrivateKey\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/RSAParameters.php
+
+		-
+			message: '#^Property MayMeow\\Cryptography\\RSAParameters\:\:\$publicKey \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/RSAParameters.php
+
+		-
+			message: '#^Loose comparison via "\=\=" is not allowed\.$#'
+			identifier: equal.notAllowed
+			count: 3
+			path: src/Tools/RsaParametersReader.php
+
+		-
+			message: '#^Parameter \#1 \$key of method MayMeow\\Cryptography\\AESCryptoServiceProvider\:\:setKey\(\) expects string, bool\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: tests/AESCryptoServiceProviderTest.php
+
+		-
+			message: '#^Call to method PHPUnit\\Framework\\Assert\:\:assertIsString\(\) with string will always evaluate to true\.$#'
+			identifier: method.alreadyNarrowedType
+			count: 2
+			path: tests/ECCryptoServiceProviderTest.php
+
+		-
+			message: '#^Call to method PHPUnit\\Framework\\Assert\:\:assertIsString\(\) with string will always evaluate to true\.$#'
+			identifier: method.alreadyNarrowedType
+			count: 2
+			path: tests/ECMigrationTest.php
+
+		-
+			message: '#^Cannot access offset ''curve_name'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: tests/ECMigrationTest.php
+
+		-
+			message: '#^Call to method PHPUnit\\Framework\\Assert\:\:assertIsArray\(\) with array will always evaluate to true\.$#'
+			identifier: method.alreadyNarrowedType
+			count: 1
+			path: tests/ECParametersTest.php
+
+		-
+			message: '#^Call to method PHPUnit\\Framework\\Assert\:\:assertIsString\(\) with string will always evaluate to true\.$#'
+			identifier: method.alreadyNarrowedType
+			count: 3
+			path: tests/ECParametersTest.php
+
+		-
+			message: '#^Cannot access offset ''curve_name'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: tests/ECParametersTest.php
+
+		-
+			message: '#^Method MayMeow\\Cryptography\\Tests\\RSACryptoServiceProviderTest\:\:canEncryptAndDecryptText\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/RSACryptoServiceProviderTest.php
+
+		-
+			message: '#^Method MayMeow\\Cryptography\\Tests\\RSACryptoServiceProviderTest\:\:canSealData\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/RSACryptoServiceProviderTest.php
+
+		-
+			message: '#^Cannot access offset ''curve_name'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: tests/RSAParametersTest.php

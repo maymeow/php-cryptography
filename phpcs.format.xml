@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<ruleset name="maymeow-cryptography-format">
+    <description>Formatting and import ordering, fixable with "composer fmt".</description>
+
+    <file>src</file>
+    <file>tests</file>
+    <file>tools</file>
+    <file>examples</file>
+    <arg name="extensions" value="php"/>
+    <arg value="p"/>
+
+    <rule ref="PSR12"/>
+    <!-- Test names and line lengths that predate the bootstrap (docs/BACKLOG.txt B-2). -->
+    <rule ref="PSR1.Methods.CamelCapsMethodName">
+        <exclude-pattern>*/tests/PBKDF2Test.php</exclude-pattern>
+    </rule>
+    <rule ref="Generic.Files.LineLength">
+        <exclude-pattern>*/tests/ECParametersTest.php</exclude-pattern>
+        <exclude-pattern>*/tests/RSAParametersTest.php</exclude-pattern>
+        <exclude-pattern>*/tests/RSACryptoServiceProviderTest.php</exclude-pattern>
+    </rule>
+    <!-- The PHPUnit bootstrap has to define constants and create the keystore. -->
+    <rule ref="PSR1.Files.SideEffects">
+        <exclude-pattern>*/tests/bootstrap.php</exclude-pattern>
+    </rule>
+    <rule ref="SlevomatCodingStandard.Namespaces.AlphabeticallySortedUses"/>
+</ruleset>

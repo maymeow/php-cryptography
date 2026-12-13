@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace MayMeow\Cryptography\Tests;
@@ -9,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 class PBKDF2Test extends TestCase
 {
     /** @test */
-    public function TestHelloWorld() :void
+    public function TestHelloWorld(): void
     {
         $p = new CryptoKey();
 
@@ -17,7 +18,7 @@ class PBKDF2Test extends TestCase
     }
 
     /** @test */
-    public function canGetCryptographicKey() : void
+    public function canGetCryptographicKey(): void
     {
         $p = new CryptoKey();
         $password = 'pa$$word1';

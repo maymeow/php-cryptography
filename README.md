@@ -85,6 +85,10 @@ docker-compose -f docker-compose.dev.yml run --rm dev-container sh
 
 or it can be used as configuration for remote PHP processor in PHPStorm.
 
+Run `composer check` before opening a pull request. See [development](docs/development.md),
+[architecture](docs/architecture.md), [specification](docs/IMPLEMENTATION.txt),
+[changelog](CHANGELOG.md), [contributing](CONTRIBUTING.md) and [security](SECURITY.md).
+
 ## Usage
 
 ### Symmetrical encryption
