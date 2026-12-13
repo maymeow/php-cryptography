@@ -26,6 +26,7 @@ Development progress is tracked in [docs/CHANGELOG.txt](docs/CHANGELOG.txt).
 ### Fixed
 
 - `RSACryptoServiceProvider` takes the key type from the key itself instead of the `RSAParameters` configuration, so loaded RSA keys are no longer treated as EC keys; **breaking:** signatures made with a loaded RSA key by 1.0.1 (SHA-256) no longer verify.
+- `RSACryptoServiceProvider` operations throw the new `Exceptions\InvalidKeyException` for a key that cannot be parsed instead of returning an empty result.
 
 ## [1.0.0] - 2021-10-31
 

@@ -3,6 +3,7 @@
 namespace MayMeow\Cryptography\Tests;
 
 use MayMeow\Cryptography\AESCryptoServiceProvider;
+use MayMeow\Cryptography\CryptoKey;
 use MayMeow\Cryptography\Exceptions\InvalidKeyException;
 use MayMeow\Cryptography\Exceptions\NotImplementedException;
 use MayMeow\Cryptography\RSACryptoServiceProvider;
@@ -344,6 +345,44 @@ class RSACryptoServiceProviderTest extends TestCase
                 $this->assertSame('The key cannot be parsed', $e->getMessage());
             }
         }
+    }
+
+    /** @test */
+    public function privateKeyOperationsThrowWhenThePrivateKeyCannotBeRead(): void
+    {
+        $unusable = ['not a key' => 'not a key', 'a public key' => $this->rsaParameters()->getPublicKey()];
+
+        foreach ($unusable as $label => $pem) {
+            $rsa = new RSACryptoServiceProvider();
+            $rsa->setParameters($this->parametersWithPrivateKey($pem));
+
+            $operations = [
+                'sign' => fn () => $rsa->sign('data', $this->passphrase, $this->salt),
+                'privateEncrypt' => fn () => $rsa->privateEncrypt('data', $this->passphrase, $this->salt),
+                'decrypt' => fn () => $rsa->decrypt(base64_encode('data'), $this->passphrase, $this->salt),
+            ];
+
+            foreach ($operations as $name => $operation) {
+                try {
+                    $operation();
+                    $this->fail("$name did not throw for $label");
+                } catch (InvalidKeyException $e) {
+                    $this->assertSame('The key cannot be parsed', $e->getMessage());
+                }
+            }
+        }
+    }
+
+    private function parametersWithPrivateKey(string $pem): RSAParameters
+    {
+        $aes = new AESCryptoServiceProvider();
+        $aes->generateIV();
+        $aes->setKey((new CryptoKey())->getCryptographicKey($this->passphrase, $this->salt));
+
+        $parameters = new RSAParameters();
+        $parameters->setPrivateKey($aes->encrypt($pem));
+
+        return $parameters;
     }
 
     private function rsaParameters(): RSAParameters

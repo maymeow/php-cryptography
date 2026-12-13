@@ -48,7 +48,8 @@ Fixed:
   SHA-512. `isECKey()` now inspects the key that an operation uses; `verify()`
   also returns `false` for an unreadable public key; other operations on an
   unparseable key throw the new `Exceptions\InvalidKeyException` instead of
-  treating the key as RSA
+  treating the key as RSA. Each operation parses its key as the public or
+  private key it needs, so a key of the wrong kind throws as well
 Changed:
 - RSA signatures use SHA-512 and EC signatures SHA-256, also for loaded keys;
   signatures made with a loaded RSA key by 1.0.1 (SHA-256) no longer verify

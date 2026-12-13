@@ -19,29 +19,42 @@ class RSACryptoServiceProvider
 
     /**
      * Determine if the given key is an EC key, from the key itself
-     *
-     * @param string|\OpenSSLAsymmetricKey $key
-     * @throws Exceptions\InvalidKeyException when the key cannot be parsed
      */
-    private function isECKey(string|\OpenSSLAsymmetricKey $key): bool
+    private function isECKey(\OpenSSLAsymmetricKey $key): bool
     {
-        if (is_string($key)) {
-            $resource = openssl_pkey_get_private($key);
+        $details = openssl_pkey_get_details($key);
 
-            if ($resource === false) {
-                $resource = openssl_pkey_get_public($key);
-            }
+        return is_array($details) && $details['type'] === OPENSSL_KEYTYPE_EC;
+    }
 
-            $key = $resource;
-        }
+    /**
+     * @throws Exceptions\InvalidKeyException when the public key cannot be parsed
+     */
+    private function parsePublicKey(): \OpenSSLAsymmetricKey
+    {
+        $key = openssl_pkey_get_public($this->parameters->getPublicKey());
 
         if ($key === false) {
             throw new Exceptions\InvalidKeyException('The key cannot be parsed');
         }
 
-        $details = openssl_pkey_get_details($key);
+        return $key;
+    }
 
-        return is_array($details) && $details['type'] === OPENSSL_KEYTYPE_EC;
+    /**
+     * @throws Exceptions\InvalidKeyException when the private key cannot be parsed
+     */
+    private function parsePrivateKey(string $passphrase, string $salt): \OpenSSLAsymmetricKey
+    {
+        $key = openssl_pkey_get_private(
+            $this->parameters->getPrivateKey(passphrase: $passphrase, salt: $salt)
+        );
+
+        if ($key === false) {
+            throw new Exceptions\InvalidKeyException('The key cannot be parsed');
+        }
+
+        return $key;
     }
 
     /**
@@ -50,7 +63,7 @@ class RSACryptoServiceProvider
      */
     public function encrypt(string $plainText): string
     {
-        $publicKey = $this->parameters->getPublicKey();
+        $publicKey = $this->parsePublicKey();
 
         if ($this->isECKey($publicKey)) {
             throw new Exceptions\NotImplementedException(
@@ -72,7 +85,7 @@ class RSACryptoServiceProvider
      */
     public function decrypt(string $encryptedText, string $privateKeyPass, string $salt): string
     {
-        $privKey = $this->parameters->getPrivateKey(passphrase: $privateKeyPass, salt: $salt);
+        $privKey = $this->parsePrivateKey($privateKeyPass, $salt);
 
         if ($this->isECKey($privKey)) {
             throw new Exceptions\NotImplementedException(
@@ -94,7 +107,7 @@ class RSACryptoServiceProvider
      */
     public function privateEncrypt(string $plainText, string $privateKeyPass, string $salt): string
     {
-        $privKey = $this->parameters->getPrivateKey(passphrase: $privateKeyPass, salt: $salt);
+        $privKey = $this->parsePrivateKey($privateKeyPass, $salt);
 
         if ($this->isECKey($privKey)) {
             throw new Exceptions\NotImplementedException(
@@ -116,7 +129,7 @@ class RSACryptoServiceProvider
      */
     public function publicDecrypt(string $encryptedText): string
     {
-        $publicKey = $this->parameters->getPublicKey();
+        $publicKey = $this->parsePublicKey();
 
         if ($this->isECKey($publicKey)) {
             throw new Exceptions\NotImplementedException(
@@ -139,7 +152,7 @@ class RSACryptoServiceProvider
      */
     public function sign(string $data, string $privateKeyPass, string $salt): string
     {
-        $privKey = $this->parameters->getPrivateKey(passphrase: $privateKeyPass, salt: $salt);
+        $privKey = $this->parsePrivateKey($privateKeyPass, $salt);
 
         // Use SHA256 for EC keys, SHA512 for RSA keys
         $algorithm = $this->isECKey($privKey) ? OPENSSL_ALGO_SHA256 : OPENSSL_ALGO_SHA512;
