@@ -32,6 +32,86 @@ class RSACryptoServiceProviderTest extends TestCase
         $this->assertEquals($plainText, $rsa->decrypt($encryptedTest, privateKeyPass: $this->passphrase, salt: $this->salt));
     }
 
+    /**
+     * @test
+     * @dataProvider malformedSignatures
+     */
+    public function verifyWithEcKeysRejectsMalformedSignatures(string $signature): void
+    {
+        $parameters = new RSAParameters();
+        $parameters->generateKeys(passphrase: $this->passphrase, salt: $this->salt);
+
+        $rsa = new RSACryptoServiceProvider();
+        $rsa->setParameters($parameters);
+
+        $this->assertFalse($rsa->verify('data that was never signed', $signature));
+    }
+
+    /**
+     * @test
+     * @dataProvider malformedSignatures
+     */
+    public function verifyWithRsaKeysRejectsMalformedSignatures(string $signature): void
+    {
+        $parameters = new RSAParameters();
+        $parameters->generateKeys(
+            passphrase: $this->passphrase,
+            configArgs: ['private_key_type' => OPENSSL_KEYTYPE_RSA, 'private_key_bits' => 2048],
+            salt: $this->salt
+        );
+
+        $rsa = new RSACryptoServiceProvider();
+        $rsa->setParameters($parameters);
+
+        $this->assertFalse($rsa->verify('data that was never signed', $signature));
+    }
+
+    /** @test */
+    public function verifyWithEcKeysAcceptsOnlyTheMatchingData(): void
+    {
+        $plainText = 'This is going to be signed!';
+        $parameters = new RSAParameters();
+        $parameters->generateKeys(passphrase: $this->passphrase, salt: $this->salt);
+
+        $rsa = new RSACryptoServiceProvider();
+        $rsa->setParameters($parameters);
+
+        $signature = $rsa->sign($plainText, privateKeyPass: $this->passphrase, salt: $this->salt);
+
+        $this->assertTrue($rsa->verify($plainText, $signature));
+        $this->assertFalse($rsa->verify($plainText . 'tampered', $signature));
+    }
+
+    /** @test */
+    public function verifyWithRsaKeysAcceptsOnlyTheMatchingData(): void
+    {
+        $plainText = 'This is going to be signed!';
+        $parameters = new RSAParameters();
+        $parameters->generateKeys(
+            passphrase: $this->passphrase,
+            configArgs: ['private_key_type' => OPENSSL_KEYTYPE_RSA, 'private_key_bits' => 2048],
+            salt: $this->salt
+        );
+
+        $rsa = new RSACryptoServiceProvider();
+        $rsa->setParameters($parameters);
+
+        $signature = $rsa->sign($plainText, privateKeyPass: $this->passphrase, salt: $this->salt);
+
+        $this->assertTrue($rsa->verify($plainText, $signature));
+        $this->assertFalse($rsa->verify($plainText . 'tampered', $signature));
+    }
+
+    /** @return array<string, array{string}> */
+    public function malformedSignatures(): array
+    {
+        return [
+            'empty signature' => [''],
+            'garbage signature' => [base64_encode('garbage')],
+            'null bytes signature' => [base64_encode(str_repeat("\0", 72))],
+        ];
+    }
+
     /** @test */
     public function canSealData()
     {

@@ -33,3 +33,19 @@ Changed:
 Decisions:
 - PHP stays ~8.0; dev dependencies resolve for 8.0 (config.platform.php)
 - existing findings are baselined, library source is unchanged
+
+---
+
+## 2026-12-13 — SEC-1: strict signature verification
+Phase: after 1.0.0
+Spec:  sign/verify (docs/IMPLEMENTATION.txt)
+
+Fixed:
+- `verify()` in `ECCryptoServiceProvider` and `RSACryptoServiceProvider` returned
+  `true` for malformed EC signatures because the `-1` error result of
+  `openssl_verify` was cast to bool; it now returns `true` only when
+  `openssl_verify` returns exactly `1`
+Added:
+- tests: malformed signatures (empty, garbage, null bytes), valid signature,
+  and valid signature against different data, for EC keys and for RSA keys
+  through both providers

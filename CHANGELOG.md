@@ -8,6 +8,10 @@ Development progress is tracked in [docs/CHANGELOG.txt](docs/CHANGELOG.txt).
 
 ## [Unreleased]
 
+### Security
+
+- With EC keys (the default), `verify()` in `ECCryptoServiceProvider` and `RSACryptoServiceProvider` accepted any malformed signature, including an empty one, as valid. Upgrade as soon as possible.
+
 ### Added
 
 - `ECParameters` and `ECCryptoServiceProvider`.

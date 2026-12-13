@@ -49,7 +49,7 @@ class ECCryptoServiceProvider
             OPENSSL_ALGO_SHA256
         );
 
-        return (bool)$verification;
+        return $verification === 1;
     }
 
     /**

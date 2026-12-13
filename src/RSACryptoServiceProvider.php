@@ -143,7 +143,7 @@ class RSACryptoServiceProvider
             $algorithm
         );
 
-        return (bool)$verification;
+        return $verification === 1;
     }
 
     /**
