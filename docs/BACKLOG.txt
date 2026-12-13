@@ -119,3 +119,31 @@ Added:    2026-12-13
 
 The only tag and VERSION say 1.0.0, README speaks of 1.x changes and an
 upcoming 2.0. How and when are releases cut?
+
+### B-11 — Loaded RSA keys are treated as EC keys
+Type:     bug
+Status:   accepted -> §6.2
+Added:    2026-12-13
+
+RSACryptoServiceProvider decides the key type from the configuration of
+RSAParameters, which defaults to EC, not from the key. Affects 1.0.1 and main.
+Reproduce: generate an RSA key pair, write it and read it back with the writer
+and reader (or setPublicKey()/setPrivateKey()). encrypt() throws
+NotImplementedException and a signature made before writing does not verify.
+
+### B-12 — RSA encryption fails silently
+Type:     bug
+Status:   accepted -> §6.2
+Added:    2026-12-13
+
+openssl results are not checked. Reproduce: RSACryptoServiceProvider::encrypt()
+with a 2048 bit key and 500 bytes of text returns an empty string.
+
+### B-13 — Releases and changelog disagree
+Type:     finding
+Status:   accepted -> §6.2
+Added:    2026-12-13
+
+1.0.1 and 1.0.2 are released, CHANGELOG.md on main still lists their changes as
+Unreleased or not at all. 1.0.1 contains breaking changes and its release does
+not say so.
