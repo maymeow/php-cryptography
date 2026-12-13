@@ -10,7 +10,7 @@ Development progress is tracked in [docs/CHANGELOG.txt](docs/CHANGELOG.txt).
 
 ### Security
 
-- `verify()` in `ECCryptoServiceProvider` and `RSACryptoServiceProvider` returns `true` only for a valid signature; malformed signatures are rejected instead of accepted.
+- With EC keys (the default), `verify()` in `ECCryptoServiceProvider` and `RSACryptoServiceProvider` accepted any malformed signature, including an empty one, as valid. Upgrade as soon as possible.
 
 ### Added
 

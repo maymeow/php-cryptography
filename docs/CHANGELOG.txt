@@ -10,7 +10,6 @@ and open decisions go to docs/BACKLOG.txt.
 - Phase:            after 1.0.0, unreleased changes on main
 - Next target:      2.0 (see B-1)
 - Last updated:     2026-12-13
-- Branch:           agent/sec-1-verify-result (local only, not pushed)
 - Repo:             https://github.com/maymeow/php-cryptography
 - Blockers:         CI workflow update has to be pushed by the maintainer
 
@@ -49,6 +48,3 @@ Added:
 - tests: malformed signatures (empty, garbage, null bytes), valid signature,
   and valid signature against different data, for EC keys and for RSA keys
   through both providers
-Decisions:
-- commits stay local on agent/sec-1-verify-result; no push, no PR (task SEC-1
-  publication rules)
