@@ -6,33 +6,66 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+    - name: Validate package
+      uses: MayMeowHQ/composer-run-action@v8.4
+      with:
+        composer_script: 'build'
+
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
     - name: Composer run action PHPUnit
       uses: MayMeowHQ/composer-run-action@v8.4
       with:
         composer_script: 'test'
 
-      
   cs-check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-    - uses: actions/checkout@v2
-    - name: Composer run action PHPC_CS
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+    - name: Composer run action format check
       uses: MayMeowHQ/composer-run-action@v8.4
       with:
-        composer_script: 'cs-check'
-  
+        composer_script: 'fmt-check'
+
   stan:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-    - uses: actions/checkout@v2
-    - name: Composer run action PHPStan
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+    - name: Composer run action lint
       uses: MayMeowHQ/composer-run-action@v8.4
       with:
-        composer_script: 'stan'
+        composer_script: 'lint'
 
-      
+  vuln:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+    - name: Composer run action audit
+      uses: MayMeowHQ/composer-run-action@v8.4
+      with:
+        composer_script: 'vuln'
