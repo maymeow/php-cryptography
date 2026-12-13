@@ -8,6 +8,10 @@ Development progress is tracked in [docs/CHANGELOG.txt](docs/CHANGELOG.txt).
 
 ## [Unreleased]
 
+### Security
+
+- `verify()` in `ECCryptoServiceProvider` and `RSACryptoServiceProvider` returns `true` only for a valid signature; malformed signatures are rejected instead of accepted.
+
 ### Added
 
 - `ECParameters` and `ECCryptoServiceProvider`.

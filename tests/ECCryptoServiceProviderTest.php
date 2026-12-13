@@ -36,6 +36,47 @@ class ECCryptoServiceProviderTest extends TestCase
         $this->assertFalse($isValidWrong);
     }
 
+    /**
+     * @test
+     * @dataProvider malformedSignatures
+     */
+    public function verifyRejectsMalformedSignatures(string $signature): void
+    {
+        $parameters = new ECParameters();
+        $parameters->generateKeys(passphrase: $this->passphrase, salt: $this->salt);
+
+        $ec = new ECCryptoServiceProvider();
+        $ec->setParameters($parameters);
+
+        $this->assertFalse($ec->verify('data that was never signed', $signature));
+    }
+
+    /** @return array<string, array{string}> */
+    public function malformedSignatures(): array
+    {
+        return [
+            'empty signature' => [''],
+            'garbage signature' => [base64_encode('garbage')],
+            'null bytes signature' => [base64_encode(str_repeat("\0", 72))],
+        ];
+    }
+
+    /** @test */
+    public function verifyAcceptsOnlyTheMatchingData(): void
+    {
+        $plainText = 'This is going to be signed!';
+        $parameters = new ECParameters();
+        $parameters->generateKeys(passphrase: $this->passphrase, salt: $this->salt);
+
+        $ec = new ECCryptoServiceProvider();
+        $ec->setParameters($parameters);
+
+        $signature = $ec->sign($plainText, privateKeyPass: $this->passphrase, salt: $this->salt);
+
+        $this->assertTrue($ec->verify($plainText, $signature));
+        $this->assertFalse($ec->verify($plainText . 'tampered', $signature));
+    }
+
     /** @test */
     public function canGenerateFingerprint(): void
     {

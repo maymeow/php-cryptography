@@ -10,6 +10,7 @@ and open decisions go to docs/BACKLOG.txt.
 - Phase:            after 1.0.0, unreleased changes on main
 - Next target:      2.0 (see B-1)
 - Last updated:     2026-12-13
+- Branch:           agent/sec-1-verify-result (local only, not pushed)
 - Repo:             https://github.com/maymeow/php-cryptography
 - Blockers:         CI workflow update has to be pushed by the maintainer
 
@@ -32,3 +33,22 @@ Changed:
 Decisions:
 - PHP stays ~8.0; dev dependencies resolve for 8.0 (config.platform.php)
 - existing findings are baselined, library source is unchanged
+
+---
+
+## 2026-12-13 — SEC-1: strict signature verification
+Phase: after 1.0.0
+Spec:  sign/verify (docs/IMPLEMENTATION.txt)
+
+Fixed:
+- `verify()` in `ECCryptoServiceProvider` and `RSACryptoServiceProvider` returned
+  `true` for malformed EC signatures because the `-1` error result of
+  `openssl_verify` was cast to bool; it now returns `true` only when
+  `openssl_verify` returns exactly `1`
+Added:
+- tests: malformed signatures (empty, garbage, null bytes), valid signature,
+  and valid signature against different data, for EC keys and for RSA keys
+  through both providers
+Decisions:
+- commits stay local on agent/sec-1-verify-result; no push, no PR (task SEC-1
+  publication rules)
