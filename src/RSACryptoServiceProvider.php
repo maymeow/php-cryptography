@@ -119,7 +119,7 @@ class RSACryptoServiceProvider
             OPENSSL_ALGO_SHA512
         );
 
-        return (bool)$verification;
+        return $verification === 1;
     }
 
     /**

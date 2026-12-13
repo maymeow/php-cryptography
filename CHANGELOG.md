@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.2
+
+**Security**
+
+- With an EC public key, `verify()` accepted any malformed signature, including an empty one, as valid. Upgrade as soon as possible.
+- Compatible with 1.0.0. Unlike 1.0.1, data encrypted with 1.0.0 can still be decrypted.
+
 ## [Unreleased](https://github.com/maymeow/php-cryptography/tree/HEAD)
 
 [Full Changelog](https://github.com/maymeow/php-cryptography/compare/c0f4aded5b4196e7686f32ee84f6fd8651a753df...HEAD)
