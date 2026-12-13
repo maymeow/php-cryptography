@@ -11,7 +11,7 @@ and open decisions go to docs/BACKLOG.txt.
 - Next target:      2.0 (see B-1)
 - Last updated:     2026-12-13
 - Repo:             https://github.com/maymeow/php-cryptography
-- Blockers:         CI workflow update has to be pushed by the maintainer
+- Blockers:         none
 
 ---
 
@@ -25,6 +25,7 @@ Added:
 - PHPCS rules with Slevomat, PHPStan strict and disallowed-call rules
 - repository policy checks in tools/quality with tests
 Changed:
+- CI runs build, format check, lint, tests and audit
 - PHPStan 2.1.17 -> 2.4.0, level 8 -> max; PHP_CodeSniffer 3.13.0 -> 3.13.6
   (CVE-2026-67434)
 - tests and examples reformatted to PSR-12
