@@ -2,17 +2,17 @@
 
 /**
  * EC Migration Examples
- * 
+ *
  * This file demonstrates different usage patterns after the EC migration.
  */
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-use MayMeow\Cryptography\RSAParameters;
-use MayMeow\Cryptography\RSACryptoServiceProvider;
-use MayMeow\Cryptography\ECParameters;
-use MayMeow\Cryptography\ECCryptoServiceProvider;
 use MayMeow\Cryptography\AESCryptoServiceProvider;
+use MayMeow\Cryptography\ECCryptoServiceProvider;
+use MayMeow\Cryptography\ECParameters;
+use MayMeow\Cryptography\RSACryptoServiceProvider;
+use MayMeow\Cryptography\RSAParameters;
 
 // Example 1: Default EC usage for signing (recommended)
 echo "Example 1: Default EC Signing\n";
