@@ -146,13 +146,19 @@ class SourcePolicyTest extends TestCase
             $files = new RecursiveIteratorIterator(
                 new RecursiveDirectoryIterator($root . $directory, RecursiveDirectoryIterator::SKIP_DOTS)
             );
+            $paths = [];
 
             foreach ($files as $file) {
                 if ($file instanceof SplFileInfo && $file->getExtension() === 'php') {
-                    $path = $file->getPathname();
-
-                    yield substr($path, strlen($root)) => (string) file_get_contents($path);
+                    $paths[] = $file->getPathname();
                 }
+            }
+
+            // Duplicate groups are named in file order, which the file system does not guarantee.
+            sort($paths);
+
+            foreach ($paths as $path) {
+                yield substr($path, strlen($root)) => (string) file_get_contents($path);
             }
         }
     }
