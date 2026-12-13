@@ -46,7 +46,9 @@ Fixed:
   `encrypt()`/`decrypt()`/`privateEncrypt()`/`publicDecrypt()` threw
   `NotImplementedException` and `sign()`/`verify()` used SHA-256 instead of
   SHA-512. `isECKey()` now inspects the key that an operation uses; `verify()`
-  also returns `false` for an unreadable public key
+  also returns `false` for an unreadable public key; other operations on an
+  unparseable key throw the new `Exceptions\InvalidKeyException` instead of
+  treating the key as RSA
 Changed:
 - RSA signatures use SHA-512 and EC signatures SHA-256, also for loaded keys;
   signatures made with a loaded RSA key by 1.0.1 (SHA-256) no longer verify

@@ -3,6 +3,7 @@
 namespace MayMeow\Cryptography\Tests;
 
 use MayMeow\Cryptography\AESCryptoServiceProvider;
+use MayMeow\Cryptography\Exceptions\InvalidKeyException;
 use MayMeow\Cryptography\Exceptions\NotImplementedException;
 use MayMeow\Cryptography\RSACryptoServiceProvider;
 use MayMeow\Cryptography\RSAParameters;
@@ -319,6 +320,30 @@ class RSACryptoServiceProviderTest extends TestCase
         $rsa->setParameters($parameters);
 
         $this->assertFalse($rsa->verify('data', base64_encode('signature')));
+    }
+
+    /** @test */
+    public function publicKeyOperationsThrowForUnreadablePublicKey(): void
+    {
+        $parameters = $this->rsaParameters();
+        $parameters->setPublicKey('not a public key');
+
+        $rsa = new RSACryptoServiceProvider();
+        $rsa->setParameters($parameters);
+
+        $operations = [
+            'encrypt' => fn () => $rsa->encrypt('data'),
+            'publicDecrypt' => fn () => $rsa->publicDecrypt(base64_encode('data')),
+        ];
+
+        foreach ($operations as $operation) {
+            try {
+                $operation();
+                $this->fail('InvalidKeyException was not thrown');
+            } catch (InvalidKeyException $e) {
+                $this->assertSame('The key cannot be parsed', $e->getMessage());
+            }
+        }
     }
 
     private function rsaParameters(): RSAParameters

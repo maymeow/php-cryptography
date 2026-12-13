@@ -21,6 +21,7 @@ class RSACryptoServiceProvider
      * Determine if the given key is an EC key, from the key itself
      *
      * @param string|\OpenSSLAsymmetricKey $key
+     * @throws Exceptions\InvalidKeyException when the key cannot be parsed
      */
     private function isECKey(string|\OpenSSLAsymmetricKey $key): bool
     {
@@ -35,7 +36,7 @@ class RSACryptoServiceProvider
         }
 
         if ($key === false) {
-            return false;
+            throw new Exceptions\InvalidKeyException('The key cannot be parsed');
         }
 
         $details = openssl_pkey_get_details($key);
