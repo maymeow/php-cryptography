@@ -13,7 +13,7 @@ repository's `AGENTS.md` rules and posts a PR review (or commit comment) with fi
 ## Deploy
 
 ```bash
-cd .agents/commit-reviewer
+cd agents/commit-reviewer
 uv lock
 mistral agents deploy
 ```
@@ -21,6 +21,6 @@ mistral agents deploy
 ## Local test
 
 ```bash
-cd .agents/commit-reviewer
+cd agents/commit-reviewer
 uv run --env-file .env agents chat -m '<push event JSON>'
 ```
